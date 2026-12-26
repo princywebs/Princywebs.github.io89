@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JP | Independent Website Designer for Tamil Nadu Businesses</title>
+<meta name="description" content="JP is an independent website designer creating responsive, professional websites for jewellery shops, clinics and small businesses across Tamil Nadu, India.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0F1B2D; --navy-2:#17263D; --gold:#C8A96A; --gold-soft:#A88B52;
+    --ivory:#F8F3E8; --paper:#FFFDF7; --charcoal:#252525; --muted:#5C5F66;
+    --line:rgba(200,169,106,.35); --radius:2px;
+    --serif:"Cormorant Garamond", "Georgia", serif;
+    --sans:"Manrope", "Segoe UI", system-ui, sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:90px}
+  body{font-family:var(--sans);color:var(--charcoal);background:var(--ivory);line-height:1.7;font-size:16px}
+  img,svg{display:block;max-width:100%}
+  a{color:inherit}
+  :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+  h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.1;color:var(--navy)}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+  section{padding:120px 0;position:relative}
+  .rule{height:1px;background:var(--line);border:0}
+  .lede{font-size:1.1rem;color:var(--muted);max-width:56ch}
+
+  /* Buttons */
+  .btn{display:inline-block;padding:15px 30px;font:500 0.95rem var(--sans);letter-spacing:.02em;text-decoration:none;border:1px solid var(--navy);border-radius:var(--radius);cursor:pointer;transition:background .3s,color .3s,border-color .3s}
+  .btn-solid{background:var(--navy);color:var(--ivory)}
+  .btn-solid:hover{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+  .btn-line{background:transparent;color:var(--navy)}
+  .btn-line:hover{border-color:var(--gold);color:var(--gold-soft)}
+  .btn-dark{border-color:var(--gold);color:var(--ivory);background:transparent}
+  .btn-dark:hover{background:var(--gold);color:var(--navy)}
+
+  /* Header */
+  header{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .4s,box-shadow .4s}
+  header.scrolled{background:rgba(248,243,232,.94);backdrop-filter:blur(8px);box-shadow:0 1px 0 var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:82px}
+  .logo{font-family:var(--serif);font-size:1.9rem;font-weight:600;color:var(--navy);text-decoration:none;letter-spacing:.04em}
+  .logo span{color:var(--gold)}
+  .links{display:flex;gap:34px;list-style:none}
+  .links a{text-decoration:none;font-size:.92rem;color:var(--charcoal);position:relative;padding:4px 0}
+  .links a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--gold);transition:width .3s}
+  .links a:hover::after{width:100%}
+  .menu-btn{display:none;background:none;border:0;font:500 .95rem var(--sans);color:var(--navy);cursor:pointer}
+
+  /* Hero */
+  .hero{min-height:100vh;display:flex;align-items:center;padding:150px 0 100px;background:var(--navy);color:var(--ivory)}
+  .hero h1{color:var(--ivory);font-size:clamp(2.9rem,6.4vw,5.4rem);max-width:13ch;font-weight:400}
+  .hero h1 em{font-style:italic;color:var(--gold)}
+  .hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:60px;align-items:end}
+  .hero p.intro{margin-top:34px;font-size:1.12rem;color:rgba(248,243,232,.78);max-width:50ch}
+  .hero .actions{display:flex;gap:16px;margin-top:44px;flex-wrap:wrap}
+  .hero-card{border-left:1px solid var(--line);padding-left:36px;color:rgba(248,243,232,.85)}
+  .hero-card h3{color:var(--gold);font-size:1.5rem;margin-bottom:14px}
+  .hero-card p{font-size:.95rem;margin-bottom:12px}
+  .tagline{font-family:var(--serif);font-style:italic;font-size:1.35rem;color:var(--gold);margin-top:50px}
+
+  /* About */
+  .about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:90px;align-items:start}
+  .about-grid h2{font-size:clamp(2.2rem,4vw,3.2rem);margin-bottom:26px}
+  .about-grid p+p{margin-top:18px}
+  .traits{margin-top:40px;border-top:1px solid var(--line)}
+  .traits li{list-style:none;display:flex;justify-content:space-between;padding:16px 0;border-bottom:1px solid var(--line);font-size:.97rem}
+  .traits strong{font-weight:600;color:var(--navy)}
+
+  /* Services */
+  .services{background:var(--paper)}
+  .section-head{margin-bottom:64px;max-width:640px}
+  .section-head h2{font-size:clamp(2.2rem,4vw,3.2rem);margin-bottom:18px}
+  .service-list{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)}
+  .service{padding:44px 36px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .service h3{font-size:1.65rem;margin-bottom:12px}
+  .service p{color:var(--muted);font-size:.95rem}
+
+  /* Portfolio */
+  .project-grid{display:grid;grid-template-columns:1fr 1fr;gap:44px}
+  .project{background:var(--paper);border:1px solid var(--line);display:flex;flex-direction:column}
+  .mock{height:300px;position:relative;overflow:hidden}
+  .mock.jewel{background:linear-gradient(160deg,#1B2A42,#0F1B2D 60%)}
+  .mock.clinic{background:linear-gradient(160deg,#F3F7F6,#DCEBE8)}
+  .mock .frame{position:absolute;left:12%;right:12%;top:20%;bottom:-6%;background:var(--paper);border-radius:6px 6px 0 0;box-shadow:0 20px 40px rgba(0,0,0,.25);padding:22px}
+  .mock.jewel .frame{background:#101E33;border:1px solid var(--line)}
+  .mock .bar{height:8px;width:40%;background:var(--gold);opacity:.8;margin-bottom:18px}
+  .mock.clinic .bar{background:#2E7D74}
+  .mock .blk{height:14px;background:rgba(200,169,106,.25);margin-bottom:10px;width:70%}
+  .mock.clinic .blk{background:rgba(46,125,116,.2)}
+  .mock .tile{display:inline-block;width:30%;height:70px;margin:8px 3% 0 0;background:rgba(200,169,106,.18);border:1px solid var(--line)}
+  .mock.clinic .tile{background:rgba(46,125,116,.12);border-color:rgba(46,125,116,.3)}
+  .project-body{padding:40px;display:flex;flex-direction:column;flex:1}
+  .tag{font-size:.8rem;color:var(--gold-soft);font-weight:600;margin-bottom:10px}
+  .project h3{font-size:2rem;margin-bottom:14px}
+  .project ul{margin:18px 0 26px 18px;color:var(--muted);font-size:.95rem}
+  .project ul li+li{margin-top:6px}
+  .project .stack{font-size:.88rem;color:var(--navy);margin-bottom:28px}
+  .project .btn{margin-top:auto;align-self:flex-start}
+  .note{margin-top:46px;font-size:.9rem;color:var(--muted);font-style:italic}
+
+  /* Process */
+  .process{background:var(--navy);color:var(--ivory)}
+  .process h2{color:var(--ivory)}
+  .process .lede{color:rgba(248,243,232,.7)}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;counter-reset:s}
+  .step{padding:40px 36px 40px 0;border-top:1px solid var(--line);margin-right:36px}
+  .step::before{counter-increment:s;content:counter(s,decimal-leading-zero);font-family:var(--serif);font-size:2.4rem;color:var(--gold);display:block;margin-bottom:14px;line-height:1}
+  .step h3{color:var(--ivory);font-size:1.5rem;margin-bottom:10px}
+  .step p{font-size:.95rem;color:rgba(248,243,232,.72)}
+
+  /* Why */
+  .why-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px 80px}
+  .why-grid div{border-bottom:1px solid var(--line);padding-bottom:22px}
+  .why-grid h3{font-size:1.5rem;margin-bottom:6px}
+  .why-grid p{color:var(--muted);font-size:.95rem}
+
+  /* Contact */
+  .contact{background:var(--paper)}
+  .contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:80px}
+  .contact h2{font-size:clamp(2.4rem,4.4vw,3.6rem);margin-bottom:22px}
+  .contact-links{margin-top:36px;display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+  .contact-links a{font-size:1rem;color:var(--navy)}
+  .wa{background:#1F6B4E;color:#fff;border-color:#1F6B4E}
+  .wa:hover{background:#17553E;border-color:#17553E;color:#fff}
+  form{display:grid;gap:22px}
+  .field{display:flex;flex-direction:column;gap:8px}
+  label{font-size:.88rem;font-weight:500;color:var(--navy)}
+  input,select,textarea{font:400 1rem var(--sans);padding:14px 16px;border:1px solid rgba(37,37,37,.22);background:var(--ivory);border-radius:var(--radius);color:var(--charcoal);width:100%}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(200,169,106,.2)}
+  textarea{min-height:130px;resize:vertical}
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  .form-note{font-size:.85rem;color:var(--muted)}
+  .error{color:#9B2C2C;font-size:.85rem;display:none}
+  .error.show{display:block}
+
+  /* Footer */
+  footer{background:var(--navy);color:rgba(248,243,232,.7);padding:40px 0;font-size:.88rem}
+  footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px}
+  footer .logo{color:var(--ivory);font-size:1.4rem}
+
+  /* Demo dialog */
+  dialog{border:0;padding:0;width:min(960px,94vw);max-height:90vh;background:var(--paper);border-radius:4px;color:var(--charcoal)}
+  dialog::backdrop{background:rgba(15,27,45,.75)}
+  .dlg-head{display:flex;justify-content:space-between;align-items:center;padding:20px 28px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--paper);z-index:2}
+  .dlg-head h3{font-size:1.5rem}
+  .dlg-close{background:none;border:1px solid var(--line);padding:8px 16px;cursor:pointer;font:500 .88rem var(--sans);color:var(--navy);border-radius:var(--radius)}
+  .dlg-close:hover{border-color:var(--gold)}
+  .demo{padding:44px 40px}
+  .demo-jewel{background:var(--navy);color:var(--ivory)}
+  .demo-jewel h4{font-family:var(--serif);font-size:2.4rem;font-weight:400;color:var(--ivory);margin-bottom:10px}
+  .demo-jewel p{color:rgba(248,243,232,.72)}
+  .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:30px}
+  .piece{aspect-ratio:1/1;border:1px solid var(--line);display:flex;flex-direction:column;justify-content:flex-end;padding:16px;font-size:.88rem;background:linear-gradient(145deg,#1E3253,#0F1B2D)}
+  .piece b{font-family:var(--serif);font-size:1.2rem;font-weight:500;color:var(--gold)}
+  .demo-clinic{background:#F3F7F6}
+  .demo-clinic h4{font-size:2.3rem;font-weight:500;color:#1E4D47;margin-bottom:8px}
+  .demo-clinic p{color:var(--muted)}
+  .lang{display:inline-flex;border:1px solid #2E7D74;border-radius:var(--radius);overflow:hidden;margin:20px 0 26px}
+  .lang button{padding:9px 18px;border:0;background:transparent;font:500 .88rem var(--sans);cursor:pointer;color:#1E4D47}
+  .lang button[aria-pressed="true"]{background:#2E7D74;color:#fff}
+  .svc-list{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:20px;list-style:none}
+  .svc-list li{background:#fff;padding:18px 20px;border-left:3px solid #2E7D74;font-size:.95rem}
+  .doc{margin-top:26px;display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center;background:#fff;padding:22px;border:1px solid rgba(46,125,116,.2)}
+  .avatar{width:84px;height:84px;border-radius:50%;background:linear-gradient(145deg,#7FB7AE,#2E7D74)}
+  .doc h5{font-family:var(--serif);font-size:1.3rem;font-weight:500;color:#1E4D47}
+  .doc p{font-size:.92rem;color:var(--muted)}
+  .book{margin-top:22px;display:inline-block;padding:13px 26px;background:#2E7D74;color:#fff;border:0;font:500 .92rem var(--sans);border-radius:var(--radius);cursor:pointer}
+  .demo-stamp{margin-top:30px;font-size:.82rem;color:var(--muted);font-style:italic}
+
+  /* Reveal (user-triggered only via IntersectionObserver, subtle) */
+  .reveal{opacity:0;transform:translateY(14px);transition:opacity .8s ease,transform .8s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{transition:none!important}
+    .reveal{opacity:1;transform:none}
+  }
+
+  @media (max-width:960px){
+    section{padding:90px 0}
+    .hero-grid,.about-grid,.contact-grid{grid-template-columns:1fr;gap:50px}
+    .hero-card{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:30px}
+    .service-list{grid-template-columns:1fr 1fr}
+    .project-grid{grid-template-columns:1fr}
+    .steps{grid-template-columns:1fr}
+    .step{margin-right:0}
+    .why-grid{grid-template-columns:1fr;gap:16px}
+  }
+  @media (max-width:720px){
+    .links{display:none;position:absolute;top:82px;left:0;right:0;flex-direction:column;background:var(--ivory);padding:24px 28px;gap:22px;box-shadow:0 10px 20px rgba(0,0,0,.08)}
+    .links.open{display:flex}
+    .menu-btn{display:block}
+    .service-list{grid-template-columns:1fr}
+    .service{padding:34px 24px}
+    .form-row{grid-template-columns:1fr}
+    .project-body{padding:30px 24px}
+    .gallery{grid-template-columns:1fr 1fr}
+    .svc-list{grid-template-columns:1fr}
+    .doc{grid-template-columns:1fr;text-align:left}
+    .demo{padding:32px 22px}
+    .wrap{padding:0 22px}
+  }
+</style>
+</head>
+<body>
+
+<header id="top-bar">
+  <nav class="wrap nav" aria-label="Main navigation">
+    <a href="#home" class="logo" aria-label="JP home">J<span>P</span></a>
+    <ul class="links" id="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#portfolio">Portfolio</a></li>
+      <li><a href="#process">Process</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="nav-links">Menu</button>
+  </nav>
+</header>
+
+<main>
+<!-- HOME -->
+<section class="hero" id="home">
+  <div class="wrap hero-grid">
+    <div>
+      <h1>Your Business Deserves a <em>Powerful</em> Online Presence.</h1>
+      <p class="intro">I design modern, responsive and professional websites that help businesses establish their digital presence.</p>
+      <div class="actions">
+        <a href="#portfolio" class="btn btn-dark">View My Work</a>
+        <a href="#contact" class="btn btn-dark" style="background:var(--gold);color:var(--navy);border-color:var(--gold)">Contact Me</a>
+      </div>
+      <p class="tagline">Crafting Digital Experiences That Grow Businesses.</p>
+    </div>
+    <aside class="hero-card">
+      <h3>Independent Website Designer</h3>
+      <p>Working directly with owners of jewellery shops, clinics and small businesses across Tamil Nadu, India.</p>
+      <p>Every site is designed and built by hand, with the same care given to a single-page brochure or a full catalogue.</p>
+    </aside>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="wrap about-grid">
+    <div class="reveal">
+      <h2>Independent design, built with care.</h2>
+    </div>
+    <div class="reveal">
+      <p class="lede">I am JP, a young independent website designer with practical experience in HTML, CSS and JavaScript.</p>
+      <p class="lede">My work is shaped by creativity and attention to detail. I build layouts that read clearly on a phone, feel refined on a large screen, and give every client a distinct identity rather than a template.</p>
+      <p class="lede">Development stays client-focused: you speak with me directly, see progress as it happens, and know what your site will do before it goes live.</p>
+      <ul class="traits">
+        <li><strong>Creativity</strong><span>Distinct visual identities</span></li>
+        <li><strong>Attention to detail</strong><span>Clean, precise execution</span></li>
+        <li><strong>Responsive design</strong><span>Works on every device</span></li>
+        <li><strong>Client focus</strong><span>Direct, transparent communication</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <h2>Services</h2>
+      <p class="lede">Websites for businesses that want to look as considered as the work they do.</p>
+    </div>
+    <div class="service-list">
+      <article class="service reveal"><h3>Business Website Design</h3><p>A complete, custom-designed site that presents your business clearly and professionally.</p></article>
+      <article class="service reveal"><h3>Jewellery Store Websites</h3><p>Galleries, collections and enquiry features that give your pieces the presentation they deserve.</p></article>
+      <article class="service reveal"><h3>Clinic and Healthcare Websites</h3><p>Doctor introductions, services and appointment enquiries, with English and Tamil support.</p></article>
+      <article class="service reveal"><h3>Responsive Mobile-Friendly Design</h3><p>Layouts tested across phones, tablets and desktops, so every visitor has a clear experience.</p></article>
+      <article class="service reveal"><h3>Website Customisation</h3><p>Changes to content, colours, imagery and sections, shaped around your brand.</p></article>
+      <article class="service reveal"><h3>Domain and Website Deployment Assistance</h3><p>Help choosing a domain, connecting it and publishing your website live.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <h2>Portfolio</h2>
+      <p class="lede">Two concept projects that show the kind of work I create for jewellery and healthcare businesses.</p>
+    </div>
+    <div class="project-grid">
+      <article class="project reveal">
+        <div class="mock jewel" aria-hidden="true">
+          <div class="frame">
+            <div class="bar"></div>
+            <div class="blk" style="width:55%"></div>
+            <div class="blk" style="width:80%"></div>
+            <span class="tile"></span><span class="tile"></span><span class="tile"></span>
+          </div>
+        </div>
+        <div class="project-body">
+          <p class="tag">Concept project</p>
+          <h3>Jewellery Store Website</h3>
+          <p class="lede" style="font-size:1rem">A luxury jewellery website concept with a royal, elegant visual identity.</p>
+          <ul>
+            <li>Product galleries and curated collections</li>
+            <li>Enquiry features for each piece</li>
+            <li>Royal and elegant visual identity</li>
+          </ul>
+          <p class="stack">Technology: HTML, CSS and JavaScript</p>
+          <button class="btn btn-solid" data-demo="jewel">View Live Demo</button>
+        </div>
+      </article>
+
+      <article class="project reveal">
+        <div class="mock clinic" aria-hidden="true">
+          <div class="frame">
+            <div class="bar"></div>
+            <div class="blk" style="width:60%"></div>
+            <div class="blk" style="width:85%"></div>
+            <span class="tile"></span><span class="tile"></span><span class="tile"></span>
+          </div>
+        </div>
+        <div class="project-body">
+          <p class="tag">Concept project</p>
+          <h3>Clinic Website</h3>
+          <p class="lede" style="font-size:1rem">A professional healthcare website concept that feels calm, clear and trustworthy.</p>
+          <ul>
+            <li>Doctor introduction and services</li>
+            <li>Appointment enquiry form</li>
+            <li>English and Tamil language support</li>
+          </ul>
+          <p class="stack">Technology: HTML, CSS and JavaScript</p>
+          <button class="btn btn-solid" data-demo="clinic">View Live Demo</button>
+        </div>
+      </article>
+    </div>
+    <p class="note">Both projects are concept designs created for demonstration. They are not commissioned client work.</p>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process" id="process">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <h2>Working Process</h2>
+      <p class="lede">A clear path from first conversation to a published website, with no surprises along the way.</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><h3>Understand the business</h3><p>I learn about your business, your customers and what you want visitors to do.</p></div>
+      <div class="step reveal"><h3>Discuss design and colour</h3><p>We agree on colours, typography and the overall feel that suits your brand.</p></div>
+      <div class="step reveal"><h3>Create the website</h3><p>I design and build your site, section by section, with mobile layouts in mind from the start.</p></div>
+      <div class="step reveal"><h3>Share the preview</h3><p>You review a working preview and tell me what to adjust before anything goes live.</p></div>
+      <div class="step reveal"><h3>Complete revisions</h3><p>Changes are made within the scope we agree on at the start of the project.</p></div>
+      <div class="step reveal"><h3>Deliver and publish</h3><p>I publish the website and help you connect your domain and keep it running.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section id="why">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <h2>Why Work With Me</h2>
+    </div>
+    <div class="why-grid">
+      <div class="reveal"><h3>Custom-designed websites</h3><p>Every site is made for your business, not adapted from a template.</p></div>
+      <div class="reveal"><h3>Mobile-responsive layouts</h3><p>Designed to read well on the phone most of your customers will use.</p></div>
+      <div class="reveal"><h3>Professional presentation</h3><p>Clean structure, considered typography and polished details throughout.</p></div>
+      <div class="reveal"><h3>Direct communication</h3><p>You work with me, not an account manager. Questions get clear answers.</p></div>
+      <div class="reveal"><h3>Affordable and transparent pricing</h3><p>Costs are agreed upfront, with nothing hidden in the final invoice.</p></div>
+      <div class="reveal"><h3>Clear project timelines</h3><p>You know the schedule from the start, and I keep you updated at each stage.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="wrap contact-grid">
+    <div class="reveal">
+      <h2>Let's Build Your Business Online.</h2>
+      <p class="lede">Tell me a little about your business and what you need. I will reply with next steps and a clear quote.</p>
+      <div class="contact-links">
+        <a class="btn wa" id="wa-link" href="#" target="_blank" rel="noopener">Chat on WhatsApp</a>
+        <a href="#" id="mail-link">Email: <span id="mail-text"></span></a>
+      </div>
+    </div>
+    <div class="reveal">
+      <form id="enquiry" novalidate>
+        <div class="form-row">
+          <div class="field">
+            <label for="name">Your name</label>
+            <input id="name" name="name" type="text" autocomplete="name" required>
+            <span class="error" id="name-err">Please enter your name.</span>
+          </div>
+          <div class="field">
+            <label for="business">Business name</label>
+            <input id="business" name="business" type="text" autocomplete="organization">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="email">Email address</label>
+            <input id="email" name="email" type="email" autocomplete="email" required>
+            <span class="error" id="email-err">Please enter a valid email address.</span>
+          </div>
+          <div class="field">
+            <label for="type">Type of business</label>
+            <select id="type" name="type">
+              <option>Jewellery shop</option>
+              <option>Clinic or healthcare</option>
+              <option>Small business</option>
+              <option>Other</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="message">Tell me about your project</label>
+          <textarea id="message" name="message" required></textarea>
+          <span class="error" id="msg-err">Please describe your project briefly.</span>
+        </div>
+        <div>
+          <button type="submit" class="btn btn-solid">Send Enquiry</button>
+        </div>
+        <p class="form-note">Sending opens your email app with your enquiry ready to send. Nothing is stored on this page.</p>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="logo">J<span>P</span></span>
+    <span>Independent Website Designer, Tamil Nadu, India</span>
+  </div>
+</footer>
+
+<!-- Demo: Jewellery -->
+<dialog id="demo-jewel" aria-labelledby="demo-jewel-title">
+  <div class="dlg-head">
+    <h3 id="demo-jewel-title">Jewellery Store Concept</h3>
+    <button class="dlg-close" data-close>Close</button>
+  </div>
+  <div class="demo demo-jewel">
+    <h4>Collections</h4>
+    <p>Each piece is presented with its own page, details and an enquiry button.</p>
+    <div class="gallery">
+      <div class="piece"><b>Gold Necklace</b>Bridal collection</div>
+      <div class="piece"><b>Diamond Ring</b>Everyday luxury</div>
+      <div class="piece"><b>Temple Jhumka</b>Traditional craft</div>
+    </div>
+    <p class="demo-stamp" style="color:rgba(248,243,232,.6)">Concept layout for demonstration. Product names and details are placeholders.</p>
+  </div>
+</dialog>
+
+<!-- Demo: Clinic -->
+<dialog id="demo-clinic" aria-labelledby="demo-clinic-title">
+  <div class="dlg-head">
+    <h3 id="demo-clinic-title">Clinic Website Concept</h3>
+    <button class="dlg-close" data-close>Close</button>
+  </div>
+  <div class="demo demo-clinic">
+    <h4 id="clinic-heading">Caring for your family</h4>
+    <p id="clinic-sub">A calm, professional clinic with experienced doctors and clear services.</p>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="true">English</button>
+      <button type="button" data-lang="ta" aria-pressed="false">தமிழ்</button>
+    </div>
+    <div class="doc">
+      <div class="avatar" aria-hidden="true"></div>
+      <div>
+        <h5 id="doc-name">Dr. Sample Name</h5>
+        <p id="doc-role">General Physician · Sample profile</p>
+      </div>
+    </div>
+    <ul class="svc-list" id="clinic-services">
+      <li>General consultation</li>
+      <li>Health check-ups</li>
+      <li>Vaccinations</li>
+      <li>Follow-up care</li>
+    </ul>
+    <button class="book" id="book-btn" type="button">Request an appointment</button>
+    <p class="demo-stamp" id="book-msg" role="status" aria-live="polite"></p>
+  </div>
+</dialog>
+
+<script>
+  // ---- Contact details: replace these before publishing ----
+  const CONTACT = {
+    whatsapp: "919876543210",          // country code + number, digits only
+    email: "hello@example.com"          // your professional email
+  };
+
+  // Set contact links
+  document.getElementById("wa-link").href =
+    "https://wa.me/" + CONTACT.whatsapp + "?text=" + encodeURIComponent("Hello JP, I would like to discuss a website project.");
+  document.getElementById("mail-link").href = "mailto:" + CONTACT.email;
+  document.getElementById("mail-text").textContent = CONTACT.email;
+
+  // Header shadow and mobile menu
+  const bar = document.getElementById("top-bar");
+  const menuBtn = document.getElementById("menu-btn");
+  const links = document.getElementById("nav-links");
+  window.addEventListener("scroll", () => bar.classList.toggle("scrolled", window.scrollY > 20), { passive: true });
+  menuBtn.addEventListener("click", () => {
+    const open = links.classList.toggle("open");
+    menuBtn.setAttribute("aria-expanded", String(open));
+  });
+  links.querySelectorAll("a").forEach(a => a.addEventListener("click", () => {
+    links.classList.remove("open");
+    menuBtn.setAttribute("aria-expanded", "false");
+  }));
+
+  // Subtle reveal on scroll
+  const reveals = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    reveals.forEach(el => io.observe(el));
+  } else {
+    reveals.forEach(el => el.classList.add("in"));
+  }
+
+  // Demo dialogs
+  document.querySelectorAll("[data-demo]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const dlg = document.getElementById("demo-" + btn.dataset.demo);
+      dlg.showModal();
+    });
+  });
+  document.querySelectorAll("dialog").forEach(dlg => {
+    dlg.querySelector("[data-close]").addEventListener("click", () => dlg.close());
+    dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+  });
+
+  // Clinic demo language toggle
+  const clinicText = {
+    en: {
+      h: "Caring for your family", s: "A calm, professional clinic with experienced doctors and clear services.",
+      doc: "Dr. Sample Name", role: "General Physician · Sample profile",
+      svc: ["General consultation", "Health check-ups", "Vaccinations", "Follow-up care"], btn: "Request an appointment"
+    },
+    ta: {
+      h: "உங்கள் குடும்பத்தை அக்கறையுடன் பராமரிக்கிறோம்", s: "அனுபவம் வாய்ந்த மருத்துவர்களுடன் தெளிவான சேவைகளை வழங்கும் மருத்துவமனை.",
+      doc: "டாக்டர் மாதிரி பெயர்", role: "பொது மருத்துவர் · மாதிரி சுயவிவரம்",
+      svc: ["பொது ஆலோசனை", "உடல்நல பரிசோதனை", "தடுப்பூசிகள்", "தொடர் சிகிச்சை"], btn: "சந்திப்பு கோரவும்"
+    }
+  };
+  document.querySelectorAll("[data-lang]").forEach(b => {
+    b.addEventListener("click", () => {
+      const t = clinicText[b.dataset.lang];
+      document.querySelectorAll("[data-lang]").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+      document.getElementById("clinic-heading").textContent = t.h;
+      document.getElementById("clinic-sub").textContent = t.s;
+      document.getElementById("doc-name").textContent = t.doc;
+      document.getElementById("doc-role").textContent = t.role;
+      document.getElementById("book-btn").textContent = t.btn;
+      document.getElementById("clinic-services").innerHTML = t.svc.map(x => "<li>" + x + "</li>").join("");
+      document.getElementById("book-msg").textContent = "";
+      document.documentElement.lang = b.dataset.lang === "ta" ? "ta" : "en";
+    });
+  });
+  document.getElementById("book-btn").addEventListener("click", () => {
+    document.getElementById("book-msg").textContent = "This is a concept demo. In a live clinic site, this would send an appointment request.";
+  });
+
+  // Enquiry form: validates, then opens the visitor's email app with the message filled in
+  const form = document.getElementById("enquiry");
+  const rules = [
+    { id: "name", err: "name-err", test: v => v.trim().length > 1 },
+    { id: "email", err: "email-err", test: v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()) },
+    { id: "message", err: "msg-err", test: v => v.trim().length > 9 }
+  ];
+  form.addEventListener("submit", e => {
+    e.preventDefault();
+    let ok = true;
+    rules.forEach(r => {
+      const el = document.getElementById(r.id);
+      const valid = r.test(el.value);
+      document.getElementById(r.err).classList.toggle("show", !valid);
+      if (!valid) ok = false;
+    });
+    if (!ok) return;
+    const f = new FormData(form);
+    const body = [
+      "Name: " + f.get("name"),
+      "Business: " + (f.get("business") || "-"),
+      "Email: " + f.get("email"),
+      "Type of business: " + f.get("type"),
+      "",
+      f.get("message")
+    ].join("\n");
+    window.location.href = "mailto:" + CONTACT.email +
+      "?subject=" + encodeURIComponent("Website enquiry from " + f.get("name")) +
+      "&body=" + encodeURIComponent(body);
+  });
+</script>
+</body>
+</html>
